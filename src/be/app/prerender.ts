@@ -18,7 +18,7 @@ export function prerender(cacheManager: CacheManager) {
     let time = Number(new Date());
     for (const { cache, lang, mobile, path } of routesToPrerender) {
       const langCookie = lang ? `lang=${lang}; ` : '';
-      const cookie = `${langCookie}__forceHttp=true;__forceHost=${conf.host};__forceProtocol=https`;
+      const cookie = `${langCookie}__noHttpsRedirection=true;__forceHost=${conf.host};__forceProtocol=https`;
       const headers = { cookie, 'user-agent': mobile ? 'android' : 'desktop' };
       try {
         await fetch(`http://localhost:${be.http.port}${path}`, { headers });
