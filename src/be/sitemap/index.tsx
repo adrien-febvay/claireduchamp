@@ -25,6 +25,7 @@ export function Sitemap({ baseurl }: Props) {
             <Loc>{path}</Loc>
             {locales.fr && <Link hreflang="fr" href={locales.fr.pathname.replace(/\/:\w+\?/g, '')} />}
             {locales.en && <Link hreflang="en" href={locales.en.pathname.replace(/\/:\w+\?/g, '')} />}
+            {locales.fr && <Link hreflang="x-default" href={locales.fr.pathname.replace(/\/:\w+\?/g, '')} />}
           </Url>
         ))}
       </UrlSet>
