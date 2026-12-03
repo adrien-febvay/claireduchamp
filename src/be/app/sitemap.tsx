@@ -38,8 +38,9 @@ function getDetails(error: unknown) {
 }
 
 export function appSitemap(req: Request) {
-  const host = (req.cookies.__forceHost as _.Nullish<string>) ?? req.get('host') ?? req.hostname;
-  const protocol = `${req.protocol}:`;
+  const { __forceHost, __forceProtocol } = req.cookies as _.Dict<string>;
+  const host = __forceHost || req.get('host') || req.hostname;
+  const protocol = `${__forceProtocol || req.protocol}:`;
   const content = ReactDOMServer.renderToStaticMarkup(<Sitemap baseurl={`${protocol}//${host}`} />);
   const body = [xml, xsl, pretty(content)].join('\n');
   if (!beSsrOnly) {
