@@ -3,6 +3,20 @@ const projects = {
     pathname: '/architect-grandvaux-villa-renovation',
     title: 'Sequence Game',
     caption: 'Grandvaux Villa',
+    graph: {
+      name: 'Renovation of a villa in Grandvaux',
+      genre: 'Villa renovation',
+      locationCreated: {
+        '@type': 'Place',
+        'name': 'Grandvaux',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Grandvaux',
+          'addressRegion': 'VD',
+          'addressCountry': 'CH',
+        },
+      },
+    },
     thumbnailDescription: 'Transformation of an existing villa with annex',
     seoDescription:
       'Claire Duchamp, an SIA architect based in Vevey, designed the complete transformation of a timber-frame villa in Grandvaux, opening it up to the Lavaux landscape and the lake.',
@@ -29,6 +43,20 @@ const projects = {
     pathname: '/architect-chardonne-mont-pelerin',
     title: 'The Nest',
     caption: 'Chardonne Apartement',
+    graph: {
+      name: 'Transformation of an apartment in Chardonne',
+      genre: 'Transformation of an apartment',
+      locationCreated: {
+        '@type': 'Place',
+        'name': 'Chardonne',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Chardonne',
+          'addressRegion': 'VD',
+          'addressCountry': 'CH',
+        },
+      },
+    },
     thumbnailDescription: 'Apartement transformation',
     seoDescription:
       'Claire Duchamp, an SIA architect based in Vevey, carried out an architectural project at Mont-Pèlerin, in the hills above Chardonne, designed around light and the landscape.',
@@ -54,6 +82,10 @@ const projects = {
     pathname: '/interior-designer-lamp-lacustre',
     title: 'Lacustre',
     caption: 'Lighting Design',
+    graph: {
+      name: 'Design of a blown-glass light fixture',
+      genre: 'Lighting Design',
+    },
     thumbnailDescription: 'Brass and blown glass',
     seoDescription:
       'Claire Duchamp, an architect and interior designer based Switzerland, has created Lacustre, a blown-glass light fixture inspired by sunsets over Lake Geneva.',
@@ -108,6 +140,20 @@ const projects = {
     pathname: '/architect-lavaux-grandvaux-mirror-pool',
     title: 'The mirrored landscape',
     caption: 'Grandvaux Pool',
+    graph: {
+      name: 'Construction of an infinity pool in Grandvaux',
+      genre: 'Construction of a swimming pool',
+      locationCreated: {
+        '@type': 'Place',
+        'name': 'Grandvaux',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Grandvaux',
+          'addressRegion': 'VD',
+          'addressCountry': 'CH',
+        },
+      },
+    },
     thumbnailDescription: 'Construction of an infinity pool',
     seoDescription:
       'Claire Duchamp, an SIA architect based in Vevey, has designed a vanishing-edge pool in Grandvaux conceived in dialogue with the slope, the lake, and the landscape.',
@@ -130,6 +176,20 @@ const projects = {
     pathname: '/interior-architect-lausanne-medical-practice',
     title: 'Art in the service of care',
     caption: 'Lausanne Medical Practice',
+    graph: {
+      name: 'Transformation of a medical practice in Lausanne',
+      genre: 'Transformation of a medical practice',
+      locationCreated: {
+        '@type': 'Place',
+        'name': 'Lausanne',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Lausanne',
+          'addressRegion': 'VD',
+          'addressCountry': 'CH',
+        },
+      },
+    },
     thumbnailDescription: 'Transformation of a medical practice',
     seoDescription:
       'Claire Duchamp, an SIA architect and interior designer based in Vevey, designed the renovation of a medical practice in Lausanne where architecture, light, and artworks engage in a dialogue.',
@@ -152,6 +212,20 @@ const projects = {
     pathname: null,
     title: 'Living in the verticality of trees',
     caption: 'Geneva Villa',
+    graph: {
+      name: 'Villa project in Onex',
+      genre: 'Villa project',
+      locationCreated: {
+        '@type': 'Place',
+        'name': 'Onex',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Onex',
+          'addressRegion': 'GE',
+          'addressCountry': 'CH',
+        },
+      },
+    },
     thumbnailDescription: 'Villa project in Onex',
     seoDescription: null,
     year: null,
@@ -173,6 +247,20 @@ const projects = {
     pathname: null,
     title: 'Building in Lavaux',
     caption: 'Chexbres Villa',
+    graph: {
+      name: 'Villa project in Chexbres',
+      genre: 'Villa project',
+      locationCreated: {
+        '@type': 'Place',
+        'name': 'Chexbres',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Chexbres',
+          'addressRegion': 'VD',
+          'addressCountry': 'CH',
+        },
+      },
+    },
     thumbnailDescription: 'Villa project in Chexbres',
     seoDescription: null,
     year: null,
@@ -194,6 +282,20 @@ const projects = {
     pathname: null,
     title: 'Densify to accompany',
     caption: 'Pestalozzi Foundation',
+    graph: {
+      name: 'Analysis and study of the Pestalozzi Foundation site in Echichens',
+      genre: 'Analysis and study of site',
+      locationCreated: {
+        '@type': 'Place',
+        'name': 'Echichens',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Echichens',
+          'addressRegion': 'VD',
+          'addressCountry': 'CH',
+        },
+      },
+    },
     thumbnailDescription:
       'Reorganization of the Pestalozzi Foundation\nAnalysis and study of the fundation site in Echichens',
     seoDescription: null,
@@ -216,6 +318,7 @@ const projects = {
     pathname: null,
     title: 'Contact Us',
     caption: 'your project',
+    graph: null,
     thumbnailDescription: null,
     seoDescription: null,
     year: null,
