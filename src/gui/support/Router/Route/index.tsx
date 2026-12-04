@@ -23,7 +23,6 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
     document.title = title;
   }
 
-  title = `⭐️ ${title}`;
   while (title.length > 60 && /[•&]/.test(title)) {
     title = title.replace(/ [•&][^•&]*$/, '');
   }
