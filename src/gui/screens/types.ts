@@ -11,6 +11,7 @@ declare module '.' {
       goto?: string;
       keywords?: string;
       noFollow?: boolean;
+      noIndex?: (pathname: string) => boolean;
       pathname: string;
       params?: _.Dict<string>;
       title?: string;

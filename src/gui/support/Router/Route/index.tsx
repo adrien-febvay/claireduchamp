@@ -32,6 +32,8 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
   pathname.prev = pathname.curr;
   pathname.curr = location.pathname;
 
+  const noIndex = meta.noIndex?.(location.pathname);
+
   if (language !== 'mul' && language !== i18n.language) {
     void i18n.changeLanguage(language);
   }
@@ -59,6 +61,7 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
           <meta name="author" content="Claire Duchamp" />
           <meta name="description" content={description} />
           <meta name="keywords" content={keywords} />
+          {noIndex && <meta name="robots" content="noindex, follow" />}
           <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
           <meta property="og:title" content={title} />
           <meta property="og:description" content={description} />

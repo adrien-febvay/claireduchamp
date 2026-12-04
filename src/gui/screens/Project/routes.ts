@@ -5,9 +5,9 @@ import { route } from '@/gui/screens/route';
 import { safeConsole } from '@/utils/safeConsole';
 import { projects } from './projects';
 
-function meta<Id extends Project.Id>(locales: Project.Data, id: Id): Project.Data[Id];
+function meta<Id extends Project.Id>(locales: Project.Data, id: Id): Project.Data[Id] & Meta;
 
-function meta(locales: Project.Data, id: Project.Data.Id): Project.Data[Project.Id] | null;
+function meta(locales: Project.Data, id: Project.Data.Id): (Project.Data[Project.Id] & Meta) | null;
 
 function meta(locales: Project.Data, id: Project.Data.Id): Meta | null {
   const meta = locales[id];
@@ -16,7 +16,8 @@ function meta(locales: Project.Data, id: Project.Data.Id): Meta | null {
   if (pathname && route.isMeta(meta)) {
     const { caption, description: stdDescription, seoDescription } = meta;
     const description = seoDescription ?? ([caption, stdDescription].filter(Boolean).join(' – ') || undefined);
-    return { ...meta, description, pathname, params };
+    const noIndex = (pathname: string) => pathname !== meta.pathname;
+    return { ...meta, description, noIndex, pathname, params };
   } else {
     return null;
   }

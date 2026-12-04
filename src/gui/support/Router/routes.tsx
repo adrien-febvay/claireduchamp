@@ -4,7 +4,7 @@ import { safeConsole } from '@/utils/safeConsole';
 import { _ } from '@/utils/types';
 import { Route } from './Route';
 
-const languages = ['mul', 'en', 'fr'] as const;
+const LANGS = ['mul', 'en', 'fr'] as const;
 
 /** Main router element. */
 const element = (
@@ -21,7 +21,7 @@ const paths: _.Dict<number> = {};
 const children = screens
   .map((Screen) =>
     [Screen.route, ...(Screen.subroutes ?? [])].map((locales) =>
-      languages.map((language) => {
+      LANGS.map((language) => {
         const meta = locales?.[language];
         if (meta) {
           const pathnameFr = locales?.fr?.pathname ?? locales?.mul?.pathname ?? meta.pathname;
