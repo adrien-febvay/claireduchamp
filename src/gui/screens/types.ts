@@ -10,6 +10,7 @@ declare module '.' {
       description?: string;
       goto?: string;
       keywords?: string;
+      jsonLd?: object | null;
       noFollow?: boolean;
       noIndex?: (pathname: string) => boolean;
       pathname: string;

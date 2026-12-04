@@ -25,22 +25,22 @@ Object.assign(global, { conf: conf.gui });
 const delayPaintScript =
   process.env.GUI_MODE === 'serve' &&
   `
-      (() => {
-        style = document.createElement('style');
-        style.innerText = 'body { display: none; }';
-        document.head.appendChild(style);
-        const timer = setInterval(() => {
-          if (document.querySelectorAll('head > style').length > 1) {
-            document.head.removeChild(style);
-            clearInterval(timer);
-          }
-        }, 100);
-      })();
+    (() => {
+      style = document.createElement('style');
+      style.innerText = 'body { display: none; }';
+      document.head.appendChild(style);
+      const timer = setInterval(() => {
+        if (document.querySelectorAll('head > style').length > 1) {
+          document.head.removeChild(style);
+          clearInterval(timer);
+        }
+      }, 100);
+    })();
     `;
 
 /** Script to allow manual GUI hydratation. */
 const HYDRATE_TIP = 'SSR only: GUI main script on hold, type hydrate() in console to execute it';
-const hydrateScript = `<script>hydrate=(d,s)=>{d=document;s=d.createElement('script');s.src='$1';d.head.append(s)};console.log(${JSON.stringify(HYDRATE_TIP)})</script>`;
+const HYDRATE_SCRIPT = `<script>hydrate=(d,s)=>{d=document;s=d.createElement('script');s.src='$1';d.head.append(s)};console.log(${JSON.stringify(HYDRATE_TIP)})</script>`;
 
 /** Cache manager. */
 export const cache = new CacheManager(resolve('cache'));
@@ -127,7 +127,7 @@ export async function appRender(body: string, req: Request, res: Response) {
       .replace(/(?<=<html)/, langAttrs)
       .replace(/(?<=<head>)\n?/, `\n    ${head.replace(/(?<=>)(?=<[^/])/g, '\n    ')}\n`)
       .replace(/.*(?=<\/head>)/, '  $&\n  ')
-      .replace(/<script defer src="(\/main(\.[a-z\d]+\.min)?.js)"><\/script>/, ssrOnly ? hydrateScript : '$&')
+      .replace(/<script defer src="(\/main(\.[a-z\d]+\.min)?.js)"><\/script>/, ssrOnly ? HYDRATE_SCRIPT : '$&')
       .replace(/(?<=<div id="app">)(?=<\/div>)/, html)
       .replace(/(?<=<div id="app")(?=>)/, ` class="${encode(appClassName)}"`);
 

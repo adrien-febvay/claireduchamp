@@ -1,0 +1,116 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://claireduchamp.ch/#organization",
+      "name": "Claire Duchamp Architecte",
+      "alternateName": "Claire Duchamp – SIA Architect and Interior Designer",
+      "description": "Architecture and interior design firm based in Vevey: offering services for new construction, renovations, building permits, pre-purchase consultations, project supervision, and custom furniture design across the Riviera, the Lavaux region, Lausanne, and French-speaking Switzerland.",
+      "url": "https://claireduchamp.ch/",
+      "logo": "https://claireduchamp.ch/img/linked-data/logo.png",
+      "image": [
+        "https://claireduchamp.ch/img/linked-data/image-16x9.jpg",
+        "https://claireduchamp.ch/img/linked-data/image-4x3.jpg",
+        "https://claireduchamp.ch/img/linked-data/image-1x1.jpg"
+      ],
+      "telephone": "+41789269464",
+      "email": "contact@claireduchamp.ch",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rue de la Clergère 2",
+        "postalCode": "1800",
+        "addressLocality": "Vevey",
+        "addressRegion": "VD",
+        "addressCountry": "CH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 46.461715,
+        "longitude": 6.843648
+      },
+      "hasMap": "https://maps.app.goo.gl/fFV4oGRoYZS7grjCA",
+      "areaServed": [
+        { "@type": "City", "name": "Vevey" },
+        { "@type": "City", "name": "Lausanne" },
+        { "@type": "City", "name": "Montreux" },
+        { "@type": "City", "name": "Genève" },
+        { "@type": "Place", "name": "Lavaux" },
+        { "@type": "Place", "name": "Riviera vaudoise" },
+        { "@type": "Place", "name": "Chablais" },
+        { "@type": "AdministrativeArea", "name": "Canton de Vaud" },
+        { "@type": "AdministrativeArea", "name": "Canton du Valais" },
+        { "@type": "AdministrativeArea", "name": "Canton de Fribourg" }
+      ],
+      "knowsLanguage": ["fr", "en"],
+      "founder": { "@id": "https://claireduchamp.ch/#person" },
+      "sameAs": [
+        "https://www.instagram.com/claire_duchamp_architect"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Prestations",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "New construction" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Advice before purchase" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Building permit" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Renovation" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Feasibility study/outline" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Call for tender" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior architecture" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Architectural project" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Work monitoring" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Furniture design" } }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://claireduchamp.ch/#person",
+      "name": "Claire Duchamp",
+      "jobTitle": "SIA Architect and Interior Designer",
+      "image": "https://claireduchamp.ch/img/linked-data/claire-duchamp.jpg",
+      "url": "https://claireduchamp.ch/about-us",
+      "worksFor": { "@id": "https://claireduchamp.ch/#organization" },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "École nationale supérieure d'architecture de Paris-Malaquais"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "SIA – Société suisse des ingénieurs et des architectes",
+        "url": "https://www.sia.ch"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Diplôme d'État d'architecte",
+          "credentialCategory": "degree",
+          "dateCreated": "2013"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Habilitation à la maîtrise d'œuvre en son nom propre (HMONP)",
+          "dateCreated": "2014"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Équivalence Architecte EPF (SEFRI)",
+          "dateCreated": "2022"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/claire-duchamp-4904b6a5",
+        "https://www.instagram.com/claire_duchamp_architect"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://claireduchamp.ch/#website",
+      "url": "https://claireduchamp.ch/",
+      "name": "Claire Duchamp Architecte",
+      "inLanguage": ["fr", "en"],
+      "publisher": { "@id": "https://claireduchamp.ch/#organization" }
+    }
+  ]
+}

@@ -7,6 +7,9 @@ import { Layout } from '@/gui/support/Layout';
 import { useTranslation } from '@/utils/i18n';
 import { Context, pathname } from '../Context';
 
+import globalJsonLdFr from './ld-global-fr.json';
+import globalJsonLdEn from './ld-global-en.json';
+
 const Support_Router_Route: React.FC<Props> = ({ desc }) => {
   const { Screen, language, locales, meta, pathnameFr, status } = desc;
   const [translate, i18n] = useTranslation('support/Router/Meta');
@@ -52,6 +55,12 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
     return props.href && <link {...props} />;
   }
 
+  function JsonLd({ schema }: { schema?: object | null }) {
+    const json = schema && JSON.stringify(schema, null, 2);
+    const __html = json && `\n${json}\n`.replace(/\n/g, '\n    ');
+    return __html && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html }} />;
+  }
+
   return (
     <Context.Provider value={{ Screen, locales, params, pathname: { ...pathname } }}>
       {!document && (
@@ -74,6 +83,8 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
           <Link rel="alternate" hrefLang="fr" href={buildUrl(locales.mul?.pathname)} />
           <link rel="canonical" hrefLang="fr" href={buildUrl(locales.mul?.pathname ?? pathnameFr)} />
           <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+          <JsonLd schema={language === 'en' ? globalJsonLdEn : globalJsonLdFr} />
+          <JsonLd schema={meta.jsonLd} />
         </Head>
       )}
       <Layout Screen={Screen} goto={meta.goto} />
