@@ -69,7 +69,7 @@ const Support_Router_Route: React.FC<Props> = (props) => {
   const url = buildUrl(meta.pathname) ?? `${BASE_URL}/`;
 
   const metaBreadcrumb: Screen.Meta[] = [];
-  if (meta.pathname.length > 1) {
+  if (meta.title && meta.pathname.length > 1) {
     let currMeta = meta;
     metaBreadcrumb.push(currMeta);
     while (currMeta.parent) {
