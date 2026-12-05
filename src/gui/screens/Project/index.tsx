@@ -87,7 +87,10 @@ const ProjectScreen: React.FC = () => {
             <h1>{project.title}</h1>
           </div>
           <FullscreenButton classNames={styles.button} onClick={toggleFullscreen} revoke={fullscreen.active} />
-          <CloseButton className={styles.button} onClick={() => void (prevPathname ? navigate(-1) : navigate('/'))} />
+          <CloseButton
+            className={styles.button}
+            onClick={() => void (prevPathname ? navigate(prevPathname) : navigate('/'))}
+          />
         </div>
         <ProjectSlideshow getAvailableSize={getAvailableSize} project={project} photoIndex={photoIndex} />
         <ProjectThumbnailGrid

@@ -35,8 +35,10 @@ const Support_Router_Route: React.FC<Props> = (props) => {
 
   const params = { ...meta.params, ...useParams() };
 
-  pathname.prev = pathname.curr;
-  pathname.curr = location.pathname;
+  if (location.pathname !== pathname.curr) {
+    pathname.prev = pathname.curr;
+    pathname.curr = location.pathname;
+  }
 
   if (language !== 'mul' && language !== i18n.language) {
     void i18n.changeLanguage(language);
