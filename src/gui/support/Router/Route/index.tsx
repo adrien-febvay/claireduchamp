@@ -12,6 +12,8 @@ import globalJsonLdFr from './ld-global-fr.json';
 import globalJsonLdEn from './ld-global-en.json';
 
 const BASE_URL = 'https://claireduchamp.ch';
+const NAME = 'Claire Duchamp';
+const DUPLICATE_NAME = `${NAME} • ${NAME}`;
 
 const Support_Router_Route: React.FC<Props> = (props) => {
   const { Screen, language, locales, meta, pathnameFr, status } = props.desc;
@@ -22,8 +24,7 @@ const Support_Router_Route: React.FC<Props> = (props) => {
   const appTitle = translate('title', '');
   const description = meta.description || translate('description', '');
   const keywords = `${translate('keywords', '')}${meta.keywords ? `, ${meta.keywords}` : ''}`;
-  const [metaTitle, altSeparator] = meta.title?.split('$') ?? [];
-  let title = metaTitle ? `${metaTitle}${altSeparator ?? ' • '}${appTitle}` : appTitle;
+  let title = meta.title ? `${meta.title} • ${appTitle}`.replace(DUPLICATE_NAME, NAME) : appTitle;
 
   if (document) {
     document.title = title;

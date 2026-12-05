@@ -40,14 +40,14 @@
   },
   "Screens/AboutUs": {
     "pathname": "/a-propos",
-    "title": "A propos de$ ",
+    "title": "A propos de Claire Duchamp",
     "description": "Architecte SIA et architecte d'intérieur sur diverses échelles de projet pour les particuliers, les entrepreneurs et les communes. Parcours et références.",
     "introduction": "Claire Duchamp est architecte SIA et architecte d'intérieur basée à Vevey.\nElle développe une pratique à la croisée de l'architecture, de l'aménagement intérieur et du design, pour des particuliers, des entreprises et des collectivités.\nAttentive aux grands paysages, à la lumière et aux atmosphères qu'ils génèrent, elle développe une approche sensible où l'architecture dialogue avec son environnement.\nSon travail s'intéresse à la manière dont un lieu révèle son identité à travers les matières, le paysage et les usages. Chaque projet est conçu comme une réponse singulière à un contexte spécifique, qu'il s'agisse d'une rénovation, d'une construction neuve ou d'un objet.\nAprès plusieurs années d'expérience au sein d'agences d'architecture en Suisse romande, elle fonde son bureau à Vevey et développe aujourd'hui des projets sur l'ensemble de l'arc lémanique.\nNourrie par les paysages du Léman et des Alpes, sa démarche recherche un équilibre entre émotion, fonctionnalité et qualité spatiale. Cette approche se retrouve aussi bien dans ses réalisations architecturales que dans ses créations de mobilier et de luminaires.",
     "hire-cd": "Confiez votre projet à Claire Duchamp"
   },
   "Screens/ContactUs": {
     "pathname": "/nous-contacter",
-    "title": "Contacter$ ",
+    "title": "Contacter Claire Duchamp",
     "description": "Nos coordonnées et formulaire pour toute information et prise de contact",
     "email": "E-mail",
     "phone": "Tel",
@@ -102,7 +102,7 @@
   "Screens/Projects": {
     "coming-soon": "Contenu disponible prochainement",
     "pathname": "/realisations",
-    "title": "Réalisations",
+    "title": "Réalisations de Claire Duchamp",
     "description": "Transformation de villa à Grandvaux — Luminaire \"Lacustre\" en laiton et verre soufflé — Transformation d'appartement à Chardonne...",
     "keywords": "Projets",
     "in-progress": "en cours"
