@@ -1,5 +1,3 @@
 User-agent: *
-Disallow: /css/
 Disallow: /fonts/
-Disallow: /js/
-Sitemap: https://www.claireduchamp.ch/sitemap.xml
+Sitemap: https://claireduchamp.ch/sitemap.xml
