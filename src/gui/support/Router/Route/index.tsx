@@ -117,6 +117,7 @@ const Support_Router_Route: React.FC<Props> = (props) => {
           <Link rel="alternate" hrefLang="en" href={buildUrl(locales.en?.pathname)} />
           <Link rel="alternate" hrefLang="fr" href={buildUrl(locales.fr?.pathname)} />
           <Link rel="alternate" hrefLang="fr" href={buildUrl(locales.mul?.pathname)} />
+          <Link rel="alternate" hrefLang="x-default" href={buildUrl(locales.mul?.pathname ?? pathnameFr)} />
           <Link rel="canonical" hrefLang="fr" href={buildUrl(meta.pathname)} />
           <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
           <JsonLd schema={language === 'en' ? globalJsonLdEn : globalJsonLdFr} />
