@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useLocation } from '@/gui/hooks/useLocation';
 import { GTM } from '@/gui/hooks/gtm';
+import { Screen } from '@/gui/screens';
 import { applyParamsToUrl } from '@/gui/utils/url/applyParams';
 import { Head } from '@/gui/support/Head';
 import { Layout } from '@/gui/support/Layout';
@@ -55,7 +56,7 @@ const Support_Router_Route: React.FC<Props> = (props) => {
     return props.href && <link {...props} />;
   }
 
-  function JsonLd({ schema }: { schema?: object | null }) {
+  function JsonLd({ schema }: { schema?: object | null | false }) {
     const json = schema && JSON.stringify(schema, null, 2);
     const __html = json && `\n${json}\n`.replace(/\n/g, '\n    ');
     return __html && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html }} />;
@@ -63,6 +64,34 @@ const Support_Router_Route: React.FC<Props> = (props) => {
 
   const noIndex = meta.noIndex?.(location.pathname);
   const url = buildUrl(meta.pathname) ?? `${BASE_URL}/`;
+
+  const metaBreadcrumb: Screen.Meta[] = [];
+  if (meta.pathname.length > 1) {
+    let currMeta = meta;
+    metaBreadcrumb.push(currMeta);
+    while (currMeta.parent) {
+      currMeta = currMeta.parent;
+      metaBreadcrumb.unshift(currMeta);
+    }
+  }
+
+  const breadcrumb = metaBreadcrumb.length >= 1 && {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': translate('home'), 'item': 'https://claireduchamp.ch/' },
+          ...metaBreadcrumb.map((meta, index) => ({
+            '@type': 'ListItem',
+            'position': index + 2,
+            'name': meta.name ?? meta.title ?? '',
+            'item': buildUrl(meta.pathname),
+          })),
+        ],
+      },
+    ],
+  };
 
   return (
     <Context.Provider value={{ Screen, locales, params, pathname: { ...pathname } }}>
@@ -89,6 +118,7 @@ const Support_Router_Route: React.FC<Props> = (props) => {
           <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
           <JsonLd schema={language === 'en' ? globalJsonLdEn : globalJsonLdFr} />
           <JsonLd schema={meta.jsonLd} />
+          <JsonLd schema={breadcrumb} />
         </Head>
       )}
       <Layout Screen={Screen} goto={meta.goto} />

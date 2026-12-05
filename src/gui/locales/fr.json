@@ -102,7 +102,7 @@
   "Screens/Projects": {
     "coming-soon": "Contenu disponible prochainement",
     "pathname": "/realisations",
-    "title": "Réalisations de$ ",
+    "title": "Réalisations",
     "description": "Transformation de villa à Grandvaux — Luminaire \"Lacustre\" en laiton et verre soufflé — Transformation d'appartement à Chardonne...",
     "keywords": "Projets",
     "in-progress": "en cours"
@@ -127,6 +127,7 @@
     "singularity-text": "Du détail à l'ensemble, notre vision transversale du projet permet de raisonner du geste à la typologie en passant par les ambiances.\nCe processus met en avant votre singularité."
   },
   "support/Router/Meta": {
+    "home": "Accueil",
     "title": "Claire Duchamp • Architecte SIA & Intérieur • Vevey",
     "description": "Claire Duchamp est une architecte SIA et architecte d'intérieur basée à Vevey pour particuliers, entrepreneurs et communes.",
     "keywords": "Architecture, Construction, Rénovation, Intérieur, Décoration, Vevey, Vaud, Suisse, Riviera, Genève, Lausanne, Montreux, Valais, Fribourg"

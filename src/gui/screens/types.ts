@@ -16,6 +16,7 @@ declare module '.' {
       noIndex?: (pathname: string) => boolean;
       pathname: string;
       params?: _.Dict<string>;
+      parent?: Screen.Meta;
       title?: string;
     };
 
