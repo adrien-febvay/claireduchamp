@@ -49,17 +49,17 @@
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Prestations",
+        "name": "Services",
         "itemListElement": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "New construction" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Advice before purchase" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pre-purchase advice" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Building permit" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Renovation" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Feasibility study/outline" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Call for tender" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior architecture" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Architectural project" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Work monitoring" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construction supervision" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Furniture design" } }
         ]
       }
