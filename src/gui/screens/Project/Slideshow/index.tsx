@@ -120,22 +120,18 @@ export const Screen_Project_Slideshow: React.FC<Props> = (props) => {
   }
 
   const { caption, pictures, title } = me.props.project;
-  const copyrights: { [key in number]?: string | null } = pictures.copyrights;
   const path = `/img/projects/claire-duchamp-${pictures.basename}`;
   const pad = padNumber.accordingTo(Math.max(pictures.count, 10));
   const picture = translate('picture');
   const slides = gridGen(pictures.count, 3, (index) => {
-    const copyright = copyrights[index + 1] ?? pictures.copyrights[0];
-    const suffix = copyright ? `--${copyright}` : '';
-    const src = `${path}--${pad(index + 1)}${suffix}.jpg`;
+    const src = `${path}--${pad(index + 1)}.jpg`;
     const alt = `${caption} – ${title} – ${picture} ${index + 1}`;
     return { src, alt };
   });
 
   let coverPhotosWidth = (me.props.project.coverPhotos?.length || 1) * 5 - 5;
-  const coverPhotos = me.props.project.coverPhotos.map(({ copyright, width }, index) => {
-    const suffix = copyright ? `--${copyright}` : '';
-    const src = `${path}--couverture-${index + 1}${suffix}.jpg`;
+  const coverPhotos = me.props.project.coverPhotos.map(({ width }, index) => {
+    const src = `${path}--couverture-${index + 1}.jpg`;
     const alt = `${caption} – ${title} – ${translate('cover')}`;
     const style = { aspectRatio: `${width}/1440` };
     coverPhotosWidth += width;

@@ -18,16 +18,13 @@ export const Screen_Project_Preview: React.FC<Props> = (props) => {
         <div key={trypticIndex} className={allStyles.triptych}>
           {trypticPictures.map(([projectId, pictureNo]) => {
             const { caption, pictures, title } = projects[projectId];
-            const copyrights: { [key in number]?: string | null } = pictures.copyrights;
-            const copyright = copyrights[pictureNo] ?? pictures.copyrights[0];
             const path = `/img/projects/claire-duchamp-${pictures.basename}`;
-            const suffix = copyright ? `--${copyright}` : '';
             const pad = padFor(Math.max(pictures.count, 10));
             const thumbnail = translate('thumbnail');
             return (
               <Link key={pictureNo} to={Project[projectId]} params={{ photo: String(pictureNo) }}>
                 <img
-                  src={`${path}--${pad(pictureNo)}-thumbnail${suffix}.jpg`}
+                  src={`${path}--${pad(pictureNo)}-thumbnail.jpg`}
                   alt={`${title} - ${caption} - ${thumbnail} ${pictureNo}`}
                 />
               </Link>

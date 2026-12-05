@@ -29,9 +29,8 @@ export const Screen_Projects: React.FC = () => {
     <article classNames={[appStyles.lightTheme, styles.article]}>
       <div className={styles.content}>
         {projects[lang].map(([id, project], index) => {
-          const { basename, copyrights } = project.pictures ?? {};
-          const suffix = copyrights[0] ? `--${copyrights[0]}` : '';
-          const imageUrl = basename && `${basename}--thumbnail${suffix}.jpg`;
+          const { basename } = project.pictures ?? {};
+          const imageUrl = basename && `${basename}--thumbnail.jpg`;
           const backgroundImage = imageUrl && `url(${baseImageUrl}-${imageUrl})`;
           const props = {
             className: styles.project,

@@ -15,7 +15,7 @@ export function Molecule_Intro_Image(props: Props) {
   const { caption, pictures, title } = projects[i18n.lang][projectId];
   const orientation = landscape ? ('landscape' as const) : ('portrait' as const);
 
-  const src = `/img/intro/claire-duchamp-${pictures.basename}--${orientation}-${pictureKey}--©JulieMasson.jpg`;
+  const src = `/img/intro/claire-duchamp-${pictures.basename}--${orientation}-${pictureKey}.jpg`;
   const alt = `${title} - ${caption} - ${translate(orientation)} ${pictureKey}`;
 
   return <ImageAtom src={src} alt={alt} {...imgProps} />;

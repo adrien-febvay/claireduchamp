@@ -17,21 +17,17 @@ export const Screen_Project_ThumbnailGrid: React.FC<Props> = (props) => {
   const [translate] = useTranslation(Project.namespace);
 
   const { caption, id, pictures, title } = project;
-  const copyrights: { [key in number]?: string | null } = pictures.copyrights;
   const path = `${BASEPATH}-${pictures.basename}`;
   const pad = padNumber.accordingTo(Math.max(pictures.count, 10));
   const thumbnail = translate('thumbnail');
   const imgs = arrayGen(pictures.count, (index) => {
-    const copyright = copyrights[index + 1] ?? pictures.copyrights[0];
-    const suffix = copyright ? `--${copyright}` : '';
-    const src = `${path}--${pad(index + 1)}-thumbnail${suffix}.jpg`;
+    const src = `${path}--${pad(index + 1)}-thumbnail.jpg`;
     const alt = `${title} - ${caption} - ${thumbnail} ${index + 1}`;
     return { src, alt };
   });
 
-  const coverPhotos = props.project.coverPhotos.map(({ copyright, width }, index) => {
-    const suffix = copyright ? `--${copyright}` : '';
-    const src = `${path}--couverture-${index + 1}${suffix}.jpg`;
+  const coverPhotos = props.project.coverPhotos.map(({ width }, index) => {
+    const src = `${path}--couverture-${index + 1}.jpg`;
     const alt = `${caption} – ${title} – ${translate('cover')}`;
     const style = { flexGrow: width, aspectRatio: `${width}/1440` };
     return { src, alt, style };

@@ -24,14 +24,12 @@ function meta(lang: 'fr' | 'en', locales: Project.Data, id: Project.Data.Id): Me
     const description = seoDescription ?? ([caption, stdDescription].filter(Boolean).join(' – ') || undefined);
     const noIndex = (pathname: string) => pathname !== meta.pathname;
     const pictures = meta.pictures;
-    const copyrights: { [key in number]?: string | null } = pictures.copyrights;
     const pad = padNumber.accordingTo(Math.max(pictures.count, 10));
     const path = `https://${HOST}${BASEPATH}-${pictures.basename}`;
-    const images = Array.from({ length: Math.min(meta.pictures.count, 3) }, (_, index) => {
-      const copyright = copyrights[index + 1] ?? copyrights[0];
-      const suffix = copyright ? `--${copyright}` : '';
-      return `${path}--${pad(index + 1)}${suffix}.jpg`;
-    });
+    const images = Array.from(
+      { length: Math.min(meta.pictures.count, 3) },
+      (_, index) => `${path}--${pad(index + 1)}.jpg`,
+    );
     const jsonLd = graph && {
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
