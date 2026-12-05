@@ -10,8 +10,10 @@ import { Context, pathname } from '../Context';
 import globalJsonLdFr from './ld-global-fr.json';
 import globalJsonLdEn from './ld-global-en.json';
 
-const Support_Router_Route: React.FC<Props> = ({ desc }) => {
-  const { Screen, language, locales, meta, pathnameFr, status } = desc;
+const BASE_URL = 'https://claireduchamp.ch';
+
+const Support_Router_Route: React.FC<Props> = (props) => {
+  const { Screen, language, locales, meta, pathnameFr, status } = props.desc;
   const [translate, i18n] = useTranslation('support/Router/Meta');
   const location = useLocation();
   const pushPageView = GTM.usePushPageView();
@@ -30,25 +32,23 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
     title = title.replace(/ [•&][^•&]*$/, '');
   }
 
-  const params = { ...desc.meta.params, ...useParams() };
+  const params = { ...meta.params, ...useParams() };
 
   pathname.prev = pathname.curr;
   pathname.curr = location.pathname;
-
-  const noIndex = meta.noIndex?.(location.pathname);
 
   if (language !== 'mul' && language !== i18n.language) {
     void i18n.changeLanguage(language);
   }
 
-  React.useEffect(pageView, [desc.meta.pathname]);
+  React.useEffect(pageView, [props.desc.meta.pathname]);
 
   function pageView() {
     pushPageView(applyParamsToUrl(pathnameFr, params));
   }
 
   function buildUrl(pathname?: string) {
-    return pathname && `${location.protocol}//${location.host}${applyParamsToUrl(pathname, params)}`;
+    return pathname && pathname !== '*' ? `${BASE_URL}${applyParamsToUrl(pathname, params)}` : undefined;
   }
 
   function Link(props: React.LinkHTMLAttributes<HTMLLinkElement>) {
@@ -61,6 +61,9 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
     return __html && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html }} />;
   }
 
+  const noIndex = meta.noIndex?.(location.pathname);
+  const url = buildUrl(meta.pathname) ?? `${BASE_URL}/`;
+
   return (
     <Context.Provider value={{ Screen, locales, params, pathname: { ...pathname } }}>
       {!document && (
@@ -72,16 +75,17 @@ const Support_Router_Route: React.FC<Props> = ({ desc }) => {
           <meta name="keywords" content={keywords} />
           {noIndex && <meta name="robots" content="noindex, follow" />}
           <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+          <meta name="test" content={meta.pathname} />
           <meta property="og:title" content={title} />
           <meta property="og:description" content={description} />
-          <meta property="og:url" content={location.pathname} />
+          <meta property="og:url" content={url} />
           <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={description} />
-          <meta name="twitter:url" content={location.pathname} />
+          <meta name="twitter:url" content={url} />
           <Link rel="alternate" hrefLang="en" href={buildUrl(locales.en?.pathname)} />
           <Link rel="alternate" hrefLang="fr" href={buildUrl(locales.fr?.pathname)} />
           <Link rel="alternate" hrefLang="fr" href={buildUrl(locales.mul?.pathname)} />
-          <link rel="canonical" hrefLang="fr" href={buildUrl(locales.mul?.pathname ?? pathnameFr)} />
+          <Link rel="canonical" hrefLang="fr" href={buildUrl(locales.mul?.pathname ?? pathnameFr)} />
           <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
           <JsonLd schema={language === 'en' ? globalJsonLdEn : globalJsonLdFr} />
           <JsonLd schema={meta.jsonLd} />
