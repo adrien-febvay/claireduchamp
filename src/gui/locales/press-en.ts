@@ -1,22 +1,28 @@
 const articles = [
   {
-    mediaName: 'Marie Claire',
+    mediaName: 'Marie Claire Suisse',
     thumbnails: [
       {
-        alt: 'Marie Claire – Novembre 2026 Cover',
-        src: 'marie-claire-2026-11-cover-thumbnail-claire-duchamp.jpg',
+        alt: 'Marie Claire Suisse – Passionately, Madly',
+        src: 'marie-claire-suisse-2026-11-page-16-passionnement-a-la-folie-thumbnail-claire-duchamp.jpg',
         width: 270,
         height: 352,
       },
       {
-        alt: 'Maisons & Ambiances – Passionately, Madly',
-        src: 'marie-claire-2026-11-page-16-passionnement-a-la-folie-thumbnail-claire-duchamp.jpg',
-        width: 270,
+        alt: 'Marie Claire Suisse – Lamp "Lacustre" – Overview',
+        src: 'marie-claire-suisse-2026-11-page-16-lampe-lacustre-thumbnail-claire-duchamp.jpg',
+        width: 250,
+        height: 352,
+      },
+      {
+        alt: 'Marie Claire Suisse – Lamp "Lacustre" – Illuminated Pearls',
+        src: 'marie-claire-suisse-2026-11-page-16-lampe-lacustre-perles-eclairees-thumbnail-claire-duchamp.jpg',
+        width: 478,
         height: 352,
       },
     ],
     link: {
-      href: '/docs/marie-claire-2026-11-pages-16-17-passionnement-a-la-folie-claire-duchamp.pdf',
+      href: '/docs/marie-claire-suisse-2026-11-page-16-passionnement-a-la-folie-claire-duchamp.pdf',
       label: 'View the original article in PDF format',
     },
   },
@@ -25,25 +31,25 @@ const articles = [
     thumbnails: [
       {
         alt: 'Maisons & Ambiances – Vintage Notebook',
-        src: 'maisons&ambiances-2026-09-page-01-carnet-vintage-thumbnail-claire-duchamp.jpg',
+        src: 'maisons-et-ambiances-2026-09-page-01-carnet-vintage-thumbnail-claire-duchamp.jpg',
         width: 269,
         height: 354,
       },
       {
         alt: 'Maisons & Ambiances – Set Sail',
-        src: 'maisons&ambiances-2026-09-page-96-prendre-le-large-thumbnail-claire-duchamp.jpg',
+        src: 'maisons-et-ambiances-2026-09-page-96-prendre-le-large-thumbnail-claire-duchamp.jpg',
         width: 129,
         height: 354,
       },
       {
         alt: 'Maisons & Ambiances – Blue Léman Bathroom',
-        src: 'maisons&ambiances-2026-09-page-97-salle-de-bain-bleue-leman-thumbnail-claire-duchamp.jpg',
+        src: 'maisons-et-ambiances-2026-09-page-97-salle-de-bain-bleue-leman-thumbnail-claire-duchamp.jpg',
         width: 230,
         height: 354,
       },
     ],
     link: {
-      href: '/docs/maisons&ambiances-2026-09-page-97-salle-de-bain-bleue-leman-claire-duchamp.pdf',
+      href: '/docs/maisons-et-ambiances-2026-09-page-97-salle-de-bain-bleue-leman-claire-duchamp.pdf',
       label: 'View the original article in PDF format',
     },
   },
