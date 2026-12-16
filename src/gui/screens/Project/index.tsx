@@ -29,6 +29,7 @@ const FULLSCREEN = 'ProjectFullscreen';
 
 const ProjectScreen: React.FC = () => {
   const me = React.useComponent(() => ({
+    prevPathname: null as string | null,
     ref: {
       content: React.createRef<HTMLDivElement>(),
       credits: React.createRef<HTMLDivElement>(),
@@ -43,7 +44,8 @@ const ProjectScreen: React.FC = () => {
   const { pathname, params } = useRouterContext<Params>();
   const [translate, { lang }] = useTranslation(namespace);
 
-  const prevPathname = pathname.prev;
+  React.useEffect(() => void (me.prevPathname = pathname.prev), []);
+
   const { id, photo } = params;
   const photoIndex = photo ? Number.parseInt(photo) || 0 : 0;
 
@@ -89,7 +91,7 @@ const ProjectScreen: React.FC = () => {
           <FullscreenButton classNames={styles.button} onClick={toggleFullscreen} revoke={fullscreen.active} />
           <CloseButton
             className={styles.button}
-            onClick={() => void (prevPathname ? navigate(prevPathname) : navigate('/'))}
+            onClick={() => void (me.prevPathname ? navigate(-1) : navigate('/'))}
           />
         </div>
         <ProjectSlideshow getAvailableSize={getAvailableSize} project={project} photoIndex={photoIndex} />
