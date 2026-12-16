@@ -12,6 +12,7 @@ import { getCssValue } from '@/gui/utils/dom/getCssValue';
 import { getOuter } from '@/gui/utils/dom/getOuterSize';
 import { getPadding } from '@/gui/utils/dom/getPadding';
 import { localStorage } from '@/gui/utils/misc/localStorage';
+import { Projects } from '../Projects';
 import { Preview } from './Preview';
 import { ProjectSlideshow } from './Slideshow';
 import { ProjectThumbnailGrid } from './ThumbnailGrid';
@@ -91,7 +92,7 @@ const ProjectScreen: React.FC = () => {
           <FullscreenButton classNames={styles.button} onClick={toggleFullscreen} revoke={fullscreen.active} />
           <CloseButton
             className={styles.button}
-            onClick={() => void (me.prevPathname ? navigate(-1) : navigate('/'))}
+            onClick={() => void (me.prevPathname ? navigate(-1) : navigate(Projects.route[lang]?.pathname ?? '/'))}
           />
         </div>
         <ProjectSlideshow getAvailableSize={getAvailableSize} project={project} photoIndex={photoIndex} />
