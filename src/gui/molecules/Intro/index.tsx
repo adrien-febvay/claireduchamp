@@ -13,7 +13,9 @@ import styles from './styles.scss';
 import landscapeLowresStyles from './landscape-lowres.scss';
 import portraitLowresStyles from './portrait-lowres.scss';
 
+const CLINIC = 'lausanneMedicalPractice';
 const NEST = 'chardonneApartment2024';
+const POOL = 'grandvauxMirrorPool';
 const VILLA = 'villaGrandvaux2023';
 
 export const Molecule_Intro: React.FC<Props> = ({ className, ...divAttributes }) => {
@@ -74,7 +76,10 @@ export const Molecule_Intro: React.FC<Props> = ({ className, ...divAttributes })
           </Carousel>
         ) : (
           <Carousel autoPlay={me.state.playing}>
-            <Image projectId={VILLA} landscape pictureKey="1" styles={landscapeLowresStyles} />
+            <Image projectId={NEST} landscape pictureKey="13" styles={landscapeLowresStyles} />
+            <Triptych projectId={POOL} pictureKey="14" />
+            <Triptych projectId={CLINIC} pictureKey="15" />
+            <Image projectId={VILLA} landscape pictureKey="1" />
             <Triptych projectId={NEST} pictureKey="8" />
             <Triptych projectId={NEST} pictureKey="7" />
             <Triptych projectId={NEST} pictureKey="9" />
@@ -96,7 +101,10 @@ export const Molecule_Intro: React.FC<Props> = ({ className, ...divAttributes })
           </Carousel>
         ) : (
           <Carousel autoPlay={me.state.playing}>
-            <Image projectId={VILLA} portrait pictureKey="01" styles={portraitLowresStyles} />
+            <Image projectId={NEST} portrait pictureKey="20" styles={portraitLowresStyles} />
+            <Image projectId={POOL} portrait pictureKey="21" />
+            <Image projectId={CLINIC} portrait pictureKey="22" />
+            <Image projectId={CLINIC} portrait pictureKey="23" />
             <Image projectId={NEST} portrait pictureKey="12" />
             <Image projectId={VILLA} portrait pictureKey="05" />
             <Image projectId={NEST} portrait pictureKey="13" />
