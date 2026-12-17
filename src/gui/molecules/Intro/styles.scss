@@ -28,11 +28,11 @@
 
 .title {
   position: absolute;
-  top: 12dvh;
+  top: 55%;
   left: 50%;
   color: white;
   font-size: 26pt;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   transition: opacity 750ms;
 }
 
