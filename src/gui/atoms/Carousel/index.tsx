@@ -5,7 +5,6 @@ import styles from './styles.scss';
 
 const options = {
   infiniteLoop: true,
-  interval: 2000,
   showArrows: false,
   showIndicators: false,
   showStatus: false,
@@ -31,6 +30,7 @@ export const Atom_Carousel: React.FC<Props> = (props) => {
       autoPlay={autoPlay}
       className={React.classNames(styles.root, zoomIn, className)}
       ref={me.ref.legacyCarousel}
+      interval={props.interval ?? 2000}
       {...options}
     >
       {children}

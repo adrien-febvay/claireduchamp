@@ -75,7 +75,7 @@ export const Molecule_Intro: React.FC<Props> = ({ className, ...divAttributes })
             <div />
           </Carousel>
         ) : (
-          <Carousel autoPlay={me.state.playing}>
+          <Carousel autoPlay={me.state.playing} interval={2000}>
             <Image projectId={NEST} landscape pictureKey="13" styles={landscapeLowresStyles} />
             <Triptych projectId={POOL} pictureKey="14" />
             <Triptych projectId={CLINIC} pictureKey="15" />
@@ -100,7 +100,7 @@ export const Molecule_Intro: React.FC<Props> = ({ className, ...divAttributes })
             <div />
           </Carousel>
         ) : (
-          <Carousel autoPlay={me.state.playing}>
+          <Carousel autoPlay={me.state.playing} interval={1600}>
             <Image projectId={NEST} portrait pictureKey="20" styles={portraitLowresStyles} />
             <Image projectId={POOL} portrait pictureKey="21" />
             <Image projectId={CLINIC} portrait pictureKey="22" />

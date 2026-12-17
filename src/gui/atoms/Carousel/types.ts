@@ -9,6 +9,9 @@ declare module '.' {
 
       /** Children elements. */
       children?: LegacyCarouselProps['children'];
+
+      /** Time interval between slides (in milliseconds). */
+      interval?: number;
     };
   }
 
