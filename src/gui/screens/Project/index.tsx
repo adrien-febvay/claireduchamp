@@ -86,8 +86,8 @@ const ProjectScreen: React.FC = () => {
       <div ref={me.ref.content} className={styles.content}>
         <div className={styles.header} ref={me.ref.header}>
           <div className={styles.properties}>
-            <h2>{project.caption}</h2>
             <h1>{project.title}</h1>
+            <h2>{project.caption}</h2>
           </div>
           <FullscreenButton classNames={styles.button} onClick={toggleFullscreen} revoke={fullscreen.active} />
           <CloseButton
