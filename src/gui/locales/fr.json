@@ -84,7 +84,8 @@
   "Screens/Press": {
     "description": "On parle de Claire Duchamp dans le magazine Maisons & Ambiances, le journal Riviera Chablais et dans les Grands Reportages sur TF1.",
     "pathname": "/presse",
-    "title": "Presse"
+    "title": "Presse",
+    "viewProject": "Voir le projet: "
   },
   "Screens/PrivacyPolicy": {
     "pathname": "/politique-de-confidentialite",

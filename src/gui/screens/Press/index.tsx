@@ -1,3 +1,6 @@
+import { Link } from '@/gui/atoms/Link';
+import { Project } from '@/gui/screens/Project';
+import { projects } from '@/gui/screens/Project/projects';
 import { route } from '@/gui/screens/route';
 import { useTranslation } from '@/utils/i18n';
 
@@ -15,7 +18,22 @@ const baseImageUrl = '/img/press';
 const articles = { en, fr };
 
 export const Screen_Press: React.FC = () => {
-  const [, { lang }] = useTranslation(namespace);
+  const [translate, { lang }] = useTranslation(namespace);
+
+  function projectLink(projectKey: string) {
+    const project = projects[lang][projectKey as keyof (typeof projects)[typeof lang]];
+    const route = Project[projectKey as Project.Id];
+    return (
+      route && (
+        <Link className={styles.link} to={route}>
+          <div>
+            {translate('viewProject')}
+            <i>{project.title}</i>
+          </div>
+        </Link>
+      )
+    );
+  }
 
   return (
     <article classNames={[appStyles.lightTheme, styles.article]}>
@@ -38,6 +56,7 @@ export const Screen_Press: React.FC = () => {
               </div>
               <div>{item.link.label}</div>
             </a>
+            {projectLink(item.project.key)}
           </div>
         ))}
       </div>

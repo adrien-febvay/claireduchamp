@@ -25,6 +25,9 @@ const articles = [
       href: '/docs/marie-claire-suisse-2026-11-page-16-passionnement-a-la-folie-claire-duchamp.pdf',
       label: 'View the original article in PDF format',
     },
+    project: {
+      key: 'lacustreLamp',
+    },
   },
   {
     mediaName: 'Maisons & Ambiances',
@@ -52,6 +55,9 @@ const articles = [
       href: '/docs/maisons-et-ambiances-2026-09-page-97-salle-de-bain-bleue-leman-claire-duchamp.pdf',
       label: 'View the original article in PDF format',
     },
+    project: {
+      key: 'villaGrandvaux2023',
+    },
   },
   {
     mediaName: 'Riviera Chablais',
@@ -72,6 +78,9 @@ const articles = [
     link: {
       href: '/docs/riviera-chablais-2026-06-page-22-le-leman-comme-architecte-claire-duchamp.pdf',
       label: 'View the original article in PDF format',
+    },
+    project: {
+      key: 'chardonneApartment2024',
     },
   },
   {
@@ -99,6 +108,9 @@ const articles = [
     link: {
       href: 'https://www.tf1info.fr/replay-tf1/videos/video-grands-reportages-que-la-lumiere-soit-2420538.html',
       label: 'Watch the news story (sequence at 38:00)',
+    },
+    project: {
+      key: 'lacustreLamp',
     },
   },
 ];

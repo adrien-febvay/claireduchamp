@@ -84,7 +84,8 @@
   "Screens/Press": {
     "description": "Claire Duchamp is featured in Maisons & Ambiances magazine, the Riviera Chablais newspaper, and the Grands Reportages program on TF1.",
     "pathname": "/press",
-    "title": "Press"
+    "title": "Press",
+    "viewProject": "View the project: "
   },
   "Screens/PrivacyPolicy": {
     "pathname": "/privacy-policy",
